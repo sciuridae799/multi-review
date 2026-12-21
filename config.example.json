@@ -1,0 +1,40 @@
+{
+  "workers": [
+    {
+      "name": "deepseek-chat",
+      "model": "deepseek-chat",
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "perspective": "逻辑与边界",
+      "timeout_sec": 45,
+      "temperature": 0.1
+    },
+    {
+      "name": "doubao-pro",
+      "model": "doubao-1-5-pro-32k-250115",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "api_key_env": "ARK_API_KEY",
+      "perspective": "并发与安全",
+      "timeout_sec": 45,
+      "temperature": 0.1
+    },
+    {
+      "name": "qwen-plus",
+      "model": "qwen-plus",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "perspective": "契约与架构",
+      "timeout_sec": 45,
+      "temperature": 0.1
+    }
+  ],
+  "chairman": {
+    "name": "frontier-chairman",
+    "model": "anthropic/claude-sonnet-4.6",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "timeout_sec": 90,
+    "temperature": 0.1
+  },
+  "show_audit": true
+}

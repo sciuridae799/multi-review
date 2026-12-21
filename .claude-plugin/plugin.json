@@ -1,0 +1,23 @@
+{
+  "name": "multi-review",
+  "version": "0.1.0",
+  "description": "1-Chairman, 3-Worker adversarial multi-model code review CLI & plugin with randomized anonymization, strict grounding validation, and explicit disagreement surfacing.",
+  "author": {
+    "name": "sciuridae799"
+  },
+  "repository": "https://github.com/sciuridae799/multi-review",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "multi-model",
+    "llm-council",
+    "adversarial-review",
+    "go"
+  ],
+  "commands": [
+    "./commands/multi-review.md"
+  ],
+  "skills": [
+    "./skills/multi-review"
+  ]
+}

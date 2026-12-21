@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660">
+  <defs>
+    <style>
+      .sans { font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Pure flat white canvas -->
+  <rect x="0" y="0" width="1400" height="660" fill="#FFFFFF"/>
+
+  <!-- Top editorial header (left-aligned only; no top-right subtitle) -->
+  <text x="44" y="46" class="mono" font-size="22" font-weight="700" fill="#0F2440">multi-review</text>
+  <text x="218" y="46" class="sans" font-size="16" font-weight="500" fill="#475569">一主三从多模型对抗审阅流水线</text>
+  <line x1="44" y1="66" x2="1356" y2="66" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Stage Column Labels -->
+  <text x="44" y="96" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#64748B">01 · INPUT</text>
+  <text x="274" y="96" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#64748B">02 · PARALLEL WORKERS</text>
+  <text x="694" y="96" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#64748B">03 · ANONYMIZER</text>
+  <text x="932" y="96" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#0F2440">04 · CHAIRMAN</text>
+  <text x="1196" y="96" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#64748B">05 · OUTPUT</text>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 1: Git Diff Input (x=44..222, y=214..460, cy=337)   -->
+  <!-- ========================================================= -->
+  <rect x="44" y="214" width="178" height="246" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+  <rect x="44" y="214" width="178" height="5" fill="#334155"/>
+  <text x="60" y="244" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Git Diff Input</text>
+  <text x="60" y="264" class="sans" font-size="12" fill="#475569">变更采集与行号锚定</text>
+  <line x1="60" y1="278" x2="206" y2="278" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="60" y="292" width="146" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="312" class="mono" font-size="11.5" font-weight="600" fill="#0F2440">--staged</text>
+  <text x="198" y="312" text-anchor="end" class="sans" font-size="11" fill="#64748B">暂存区</text>
+
+  <rect x="60" y="334" width="146" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="354" class="mono" font-size="11.5" font-weight="600" fill="#0F2440">--base ref</text>
+  <text x="198" y="354" text-anchor="end" class="sans" font-size="11" fill="#64748B">分支对比</text>
+
+  <rect x="60" y="376" width="146" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="68" y="396" class="mono" font-size="11.5" font-weight="600" fill="#0F2440">--diff-file</text>
+  <text x="198" y="396" text-anchor="end" class="mono" font-size="11" fill="#64748B">--demo</text>
+
+  <text x="60" y="438" class="mono" font-size="11" font-weight="600" fill="#0F766E">[L&lt;n&gt;] 行号注入 · 零幻觉</text>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 2: Three Parallel Colored Worker Swimlanes          -->
+  <!-- x=274..642 (w=368), lane centers y=187, 337, 487          -->
+  <!-- ========================================================= -->
+
+  <!-- Lane 1: Logic & Boundaries (Teal) -->
+  <rect x="274" y="124" width="368" height="126" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+  <rect x="274" y="124" width="7" height="126" fill="#0D9488"/>
+  <text x="296" y="152" class="sans" font-size="14.5" font-weight="700" fill="#0F766E">Worker 1 · 逻辑与边界</text>
+  <rect x="526" y="135" width="102" height="24" fill="#CCFBF1"/>
+  <text x="577" y="151" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#115E59">DeepSeek</text>
+  <line x1="296" y1="168" x2="628" y2="168" stroke="#99F6E4" stroke-width="1"/>
+  <text x="296" y="191" class="sans" font-size="12.5" fill="#1E293B">空值零值 · 数值溢出 · 状态机异常分支</text>
+  <text x="296" y="213" class="sans" font-size="12" fill="#475569">对抗式独立查错 · 强制绑定 diff 行号范围</text>
+  <text x="296" y="236" class="mono" font-size="10.5" fill="#0F766E">goroutine #1 · Schema 过滤风格噪音</text>
+
+  <!-- Lane 2: Concurrency & Security (Amber) -->
+  <rect x="274" y="274" width="368" height="126" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="274" y="274" width="7" height="126" fill="#D97706"/>
+  <text x="296" y="302" class="sans" font-size="14.5" font-weight="700" fill="#B45309">Worker 2 · 并发与安全</text>
+  <rect x="526" y="285" width="102" height="24" fill="#FEF3C7"/>
+  <text x="577" y="301" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#92400E">Doubao Ark</text>
+  <line x1="296" y1="318" x2="628" y2="318" stroke="#FDE68A" stroke-width="1"/>
+  <text x="296" y="341" class="sans" font-size="12.5" fill="#1E293B">竞态死锁 · 幂等重放 · 超时回滚与越权</text>
+  <text x="296" y="363" class="sans" font-size="12" fill="#475569">429/5xx 指数退避 · 单模型独立超时控制</text>
+  <text x="296" y="386" class="mono" font-size="10.5" fill="#B45309">goroutine #2 · Schema 过滤风格噪音</text>
+
+  <!-- Lane 3: Architecture & Contracts (Indigo) -->
+  <rect x="274" y="424" width="368" height="126" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="274" y="424" width="7" height="126" fill="#4F46E5"/>
+  <text x="296" y="452" class="sans" font-size="14.5" font-weight="700" fill="#3730A3">Worker 3 · 契约与架构</text>
+  <rect x="526" y="435" width="102" height="24" fill="#E0E7FF"/>
+  <text x="577" y="451" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#3730A3">Qwen</text>
+  <line x1="296" y1="468" x2="628" y2="468" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="296" y="491" class="sans" font-size="12.5" fill="#1E293B">分层越界 · 接口兼容 · 错误吞没与可观测</text>
+  <text x="296" y="513" class="sans" font-size="12" fill="#475569">三路完全隔离执行 · 零上下文互相污染</text>
+  <text x="296" y="536" class="mono" font-size="10.5" fill="#3730A3">goroutine #3 · Schema 过滤风格噪音</text>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 3: Anonymizer (x=694..880, y=207..467, cy=337)      -->
+  <!-- ========================================================= -->
+  <rect x="694" y="207" width="186" height="260" fill="#F8FAFC" stroke="#0F2440" stroke-width="1.5"/>
+  <rect x="694" y="207" width="186" height="5" fill="#475569"/>
+  <text x="710" y="237" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Anonymizer</text>
+  <text x="710" y="257" class="sans" font-size="12" fill="#334155">随机去标识 A / B / C</text>
+  <line x1="710" y1="271" x2="864" y2="271" stroke="#CBD5E1" stroke-width="1"/>
+
+  <rect x="710" y="286" width="154" height="30" fill="#E2E8F0"/>
+  <text x="787" y="306" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0F2440">Reviewer A</text>
+
+  <rect x="710" y="326" width="154" height="30" fill="#E2E8F0"/>
+  <text x="787" y="346" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0F2440">Reviewer B</text>
+
+  <rect x="710" y="366" width="154" height="30" fill="#E2E8F0"/>
+  <text x="787" y="386" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#0F2440">Reviewer C</text>
+
+  <text x="710" y="424" class="mono" font-size="11" fill="#475569">crypto/rand 洗牌</text>
+  <text x="710" y="446" class="sans" font-size="11.5" fill="#334155">隐藏模型名与视角偏见</text>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 4: Deep Navy Chairman (x=932..1144, y=177..497)     -->
+  <!-- ========================================================= -->
+  <rect x="932" y="177" width="212" height="320" fill="#0F2440" stroke="#0F2440" stroke-width="1.5"/>
+  <rect x="932" y="177" width="212" height="5" fill="#38BDF8"/>
+  <text x="950" y="209" class="sans" font-size="16" font-weight="700" fill="#FFFFFF">Chairman 主裁决</text>
+  <text x="950" y="229" class="mono" font-size="11.5" fill="#93C5FD">Frontier Model · 交叉核验</text>
+  <line x1="950" y1="244" x2="1126" y2="244" stroke="#1E3A5F" stroke-width="1"/>
+
+  <rect x="950" y="258" width="176" height="48" fill="#173257" stroke="#274B7A" stroke-width="1"/>
+  <text x="962" y="278" class="sans" font-size="12.5" font-weight="700" fill="#F8FAFC">原文复核与去重</text>
+  <text x="962" y="296" class="sans" font-size="11" fill="#CBD5E1">对照 Diff 合并同源缺陷</text>
+
+  <rect x="950" y="316" width="176" height="48" fill="#173257" stroke="#274B7A" stroke-width="1"/>
+  <text x="962" y="336" class="sans" font-size="12.5" font-weight="700" fill="#F8FAFC">P0 / P1 / P2 定级</text>
+  <text x="962" y="354" class="sans" font-size="11" fill="#CBD5E1">P0 缺陷强制升级 BLOCK</text>
+
+  <rect x="950" y="374" width="176" height="48" fill="#173257" stroke="#274B7A" stroke-width="1"/>
+  <text x="962" y="394" class="sans" font-size="12.5" font-weight="700" fill="#38BDF8">显式分歧标记</text>
+  <text x="962" y="412" class="sans" font-size="11" fill="#CBD5E1">拒绝平均化 · 给出主裁意见</text>
+
+  <rect x="950" y="432" width="176" height="48" fill="#173257" stroke="#274B7A" stroke-width="1"/>
+  <text x="962" y="452" class="sans" font-size="12.5" font-weight="700" fill="#F8FAFC">硬 Schema 校验</text>
+  <text x="962" y="470" class="sans" font-size="11" fill="#CBD5E1">剔除越界文件与低置信条目</text>
+
+  <!-- ========================================================= -->
+  <!-- STAGE 5: Review Report Output (x=1196..1356, y=177..497)  -->
+  <!-- ========================================================= -->
+  <rect x="1196" y="177" width="160" height="320" fill="#FFFFFF" stroke="#0F2440" stroke-width="1.5"/>
+  <rect x="1196" y="177" width="160" height="5" fill="#0F2440"/>
+  <text x="1212" y="209" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">审阅报告</text>
+  <text x="1212" y="229" class="mono" font-size="11.5" fill="#475569">P0 / P1 / P2</text>
+  <line x1="1212" y1="244" x2="1340" y2="244" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="1212" y="258" width="128" height="38" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1224" y="282" class="mono" font-size="12.5" font-weight="700" fill="#B91C1C">P0</text>
+  <text x="1256" y="282" class="sans" font-size="12" font-weight="600" fill="#991B1B">阻塞合并</text>
+
+  <rect x="1212" y="306" width="128" height="38" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+  <text x="1224" y="330" class="mono" font-size="12.5" font-weight="700" fill="#B45309">P1</text>
+  <text x="1256" y="330" class="sans" font-size="12" font-weight="600" fill="#92400E">高危必改</text>
+
+  <rect x="1212" y="354" width="128" height="38" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+  <text x="1224" y="378" class="mono" font-size="12.5" font-weight="700" fill="#1D4ED8">P2</text>
+  <text x="1256" y="378" class="sans" font-size="12" font-weight="600" fill="#1E40AF">边界建议</text>
+
+  <rect x="1212" y="406" width="128" height="36" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1"/>
+  <text x="1276" y="429" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#334155">分歧与裁决单</text>
+
+  <text x="1276" y="476" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#0F2440">Markdown | JSON</text>
+
+  <!-- ========================================================= -->
+  <!-- ORTHOGONAL PIPELINE ARROWS                                -->
+  <!-- ========================================================= -->
+
+  <!-- Stage 1 -> Stage 2 orthogonal fan-out bus -->
+  <line x1="222" y1="337" x2="248" y2="337" stroke="#334155" stroke-width="1.75"/>
+  <line x1="248" y1="187" x2="248" y2="487" stroke="#334155" stroke-width="1.75"/>
+  <line x1="248" y1="187" x2="271" y2="187" stroke="#334155" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="248" y1="337" x2="271" y2="337" stroke="#334155" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="248" y1="487" x2="271" y2="487" stroke="#334155" stroke-width="1.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -> Stage 3 orthogonal collector bus -->
+  <line x1="642" y1="187" x2="668" y2="187" stroke="#334155" stroke-width="1.75"/>
+  <line x1="642" y1="337" x2="668" y2="337" stroke="#334155" stroke-width="1.75"/>
+  <line x1="642" y1="487" x2="668" y2="487" stroke="#334155" stroke-width="1.75"/>
+  <line x1="668" y1="187" x2="668" y2="487" stroke="#334155" stroke-width="1.75"/>
+  <line x1="668" y1="337" x2="691" y2="337" stroke="#334155" stroke-width="1.75" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -> Stage 4 blinded input arrow -->
+  <line x1="880" y1="337" x2="929" y2="337" stroke="#334155" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <text x="906" y="324" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#475569">盲审</text>
+
+  <!-- Stage 4 -> Stage 5 output arrow -->
+  <line x1="1144" y1="337" x2="1193" y2="337" stroke="#334155" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <text x="1170" y="324" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#475569">裁决</text>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM GOVERNANCE STRIPS (y=584..634, zero overlap)       -->
+  <!-- ========================================================= -->
+
+  <!-- Left governance strip: Fault Tolerance & Degradation -->
+  <rect x="44" y="584" width="598" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="44" y="584" width="5" height="48" fill="#D97706"/>
+  <text x="64" y="613" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">降级容错</text>
+  <text x="134" y="613" class="sans" font-size="12" fill="#475569">单路超时或非法 JSON 自动剔除，剩余模型继续裁决并在报告头标记 DEGRADED</text>
+
+  <!-- Right governance strip: Reversible Audit Mapping -->
+  <line x1="787" y1="467" x2="787" y2="581" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-muted)"/>
+  <text x="798" y="532" class="sans" font-size="11" fill="#64748B">旁路审计</text>
+
+  <rect x="694" y="584" width="662" height="48" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="714" y="613" class="sans" font-size="12.5" font-weight="700" fill="#0F2440">可逆审计映射</text>
+  <text x="808" y="613" class="sans" font-size="12" fill="#475569">Reviewer A/B/C → 真实模型 · 严格隔离于 Chairman 上下文 · 裁决完成后可选还原</text>
+</svg>
